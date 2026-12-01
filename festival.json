@@ -1,14 +1,14 @@
 {
-    "version": "0.3.40",
+    "version": "0.3.41",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Obedience-Corp/festival/releases/download/v0.3.40/festival-0.3.40-windows-x86_64.zip",
+            "url": "https://github.com/Obedience-Corp/festival/releases/download/v0.3.41/festival-0.3.41-windows-x86_64.zip",
             "bin": [
                 "fest.exe",
                 "festival.exe",
                 "camp.exe"
             ],
-            "hash": "82eff0b31daff12289c1258297b8080e2188ff498d1c3147ccc72b267d1f815d"
+            "hash": "37636be068337272e300f0632d9807b9b17ba416c7d7d510bda5f31024d846b3"
         }
     },
     "homepage": "https://fest.build",
