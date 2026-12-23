@@ -1,0 +1,43 @@
+name: Obey Voice
+
+# `just release create` in Obedience-Corp/obey-voice dispatches this: "verify" on the
+# release branch before it is merged, then "public" on main.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [verify, public]
+        required: true
+  pull_request:
+    paths:
+      - obey-voice.json
+      - .github/workflows/obey-voice.yml
+
+run-name: Obey Voice ${{ inputs.mode || 'pr' }} @ ${{ github.head_ref || github.ref_name }}
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install, update and uninstall
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install Scoop
+        run: |
+          Invoke-RestMethod https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\install-scoop.ps1"
+          & "$env:RUNNER_TEMP\install-scoop.ps1" -RunAsAdmin
+          "$HOME\scoop\shims" | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Install, update and uninstall Obey Voice
+        env:
+          MODE: ${{ inputs.mode || 'verify' }}
+        run: .\scripts\check-obey-voice.ps1 -Mode $env:MODE
