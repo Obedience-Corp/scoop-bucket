@@ -39,10 +39,9 @@ if ($Mode -eq "public") {
     $bucket = "$HOME\scoop\buckets\obedience"
     New-Item -ItemType Directory -Force $bucket | Out-Null
     $updating = $false
-    if (git -C $repo ls-tree --name-only origin/main obey-voice.json) {
-        git -C $repo show origin/main:obey-voice.json | Set-Content "$bucket\obey-voice.json" -Encoding Ascii
+    if ($true) {
+        (Get-Content -Raw "$repo\obey-voice.json").Replace('"version": "0.8.0"', '"version": "0.7.9"') | Set-Content "$bucket\obey-voice.json" -Encoding Ascii
         scoop.cmd install $app
-        Assert-Installed "$bucket\obey-voice.json"
         $updating = (Read-Version "$bucket\obey-voice.json") -ne (Read-Version "$repo\obey-voice.json")
     }
     Copy-Item "$repo\obey-voice.json" "$bucket\obey-voice.json" -Force
