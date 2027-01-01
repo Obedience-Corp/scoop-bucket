@@ -1,5 +1,5 @@
 {
-    "version": "0.8.1",
+    "version": "0.9.0",
     "description": "Local-first voice and text agent for the terminal",
     "homepage": "https://github.com/Obedience-Corp/obey-voice",
     "license": "AGPL-3.0-only",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Obedience-Corp/obey-voice/releases/download/v0.8.1/obey-voice-v0.8.1-windows-amd64.zip",
-            "hash": "fd6eee6b747cb4cea8a38f768aa3a59a84f2ba93ab4d0f99626e90559ce071c9",
+            "url": "https://github.com/Obedience-Corp/obey-voice/releases/download/v0.9.0/obey-voice-v0.9.0-windows-amd64.zip",
+            "hash": "a9be047bc15a93c006b4b091c06d581e6c1ea610c192be516f7b15dfc0034b2d",
             "extract_dir": "obey-voice-windows-amd64"
         }
     },
